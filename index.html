@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Toyota Land Cruiser — Details & Specs</title>
+    <meta
+      name="description"
+      content="A clean, interactive overview of Toyota Land Cruiser details: trims/grades, specs, dimensions, performance, and key features. Data includes Toyota USA (Land Cruiser) and Toyota Australia (LandCruiser 300) sources."
+    />
+    <link rel="preconnect" href="https://tmna.aemassets.toyota.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-grid">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div class="brand-text">
+            <div class="brand-title">Land Cruiser</div>
+            <div class="brand-subtitle">Details, specs, and trims/grades</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="#overview">Overview</a>
+          <a href="#specs">Specs</a>
+          <a href="#trims">Trims/Grades</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#sources">Sources</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="themeToggle" class="button button-ghost" type="button" aria-pressed="false">
+            Theme
+          </button>
+          <button id="printBtn" class="button button-ghost" type="button">Print</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>Toyota Land Cruiser — all the important details in one place.</h1>
+            <p class="muted">
+              Use the selector to switch between the <strong>Land Cruiser (US)</strong> and the
+              <strong>LandCruiser 300 (Australia)</strong>, then explore trims/grades, specs,
+              dimensions, and key features.
+            </p>
+
+            <div class="controls" role="group" aria-label="Model selection">
+              <label class="control">
+                <span>Model / Market</span>
+                <select id="modelSelect"></select>
+              </label>
+
+              <label class="control">
+                <span>Trim / Grade</span>
+                <select id="variantSelect"></select>
+              </label>
+
+              <label class="control">
+                <span>Units</span>
+                <select id="unitSelect">
+                  <option value="auto">Auto</option>
+                  <option value="imperial">Imperial</option>
+                  <option value="metric">Metric</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="quickStats" class="quick-stats" aria-label="Quick stats"></div>
+            <div id="disclaimer" class="disclaimer" role="note"></div>
+          </div>
+
+          <div class="hero-media">
+            <div class="media-frame">
+              <img id="heroImage" alt="" loading="eager" decoding="async" />
+              <div class="media-overlay">
+                <div class="chip" id="heroChip">—</div>
+              </div>
+            </div>
+            <div class="media-row" id="heroThumbs" aria-label="Gallery thumbnails"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="overview" class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Overview</h2>
+            <p class="muted">
+              Land Cruiser is Toyota’s long-running 4x4 nameplate. Specs vary by market and model year,
+              so this page focuses on verifiable, source-linked data for the selected model.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <h3>What you’ll find here</h3>
+              <ul class="list">
+                <li><strong>Powertrain</strong> (engine/hybrid), drivetrain, transmission</li>
+                <li><strong>Performance</strong> (hp/kW, torque, towing)</li>
+                <li><strong>Dimensions</strong> & capacities (length, wheelbase, fuel, etc.)</li>
+                <li><strong>Trim/grade highlights</strong> (key features by variant)</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Generation cheat-sheet (market-dependent)</h3>
+              <div class="timeline" aria-label="Land Cruiser generations timeline">
+                <div class="tl-item"><div class="tl-k">J40</div><div class="tl-v">~1960–1984</div></div>
+                <div class="tl-item"><div class="tl-k">J60</div><div class="tl-v">~1980–1990</div></div>
+                <div class="tl-item"><div class="tl-k">J70</div><div class="tl-v">~1984–present (select markets)</div></div>
+                <div class="tl-item"><div class="tl-k">J80</div><div class="tl-v">~1990–1997</div></div>
+                <div class="tl-item"><div class="tl-k">J100</div><div class="tl-v">~1998–2007</div></div>
+                <div class="tl-item"><div class="tl-k">J200</div><div class="tl-v">~2008–2021</div></div>
+                <div class="tl-item"><div class="tl-k">J300</div><div class="tl-v">~2021–present (global)</div></div>
+                <div class="tl-item"><div class="tl-k">J250</div><div class="tl-v">~2024–present (US Land Cruiser)</div></div>
+              </div>
+              <p class="muted small">
+                Tip: use “Sources” below to verify any market/year details.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Search inside specs & features</h3>
+              <label class="control">
+                <span>Filter</span>
+                <input id="filterInput" type="search" placeholder="e.g. towing, 4WD, fuel, wheels, safety…" />
+              </label>
+              <p class="muted small" id="filterHint">Filter applies to tables below.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="specs" class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Specs</h2>
+            <p class="muted">Rendered from a structured dataset so it’s consistent and easy to update.</p>
+          </div>
+
+          <div class="split">
+            <article class="card">
+              <div class="card-head">
+                <h3>Key specs</h3>
+                <p class="muted small" id="keySpecsMeta">—</p>
+              </div>
+              <div class="table-wrap">
+                <table class="table" aria-label="Key specs table">
+                  <tbody id="keySpecsTable"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Dimensions, weights & capacities</h3>
+                <p class="muted small" id="dimMeta">—</p>
+              </div>
+              <div class="table-wrap">
+                <table class="table" aria-label="Dimensions and capacities table">
+                  <tbody id="dimTable"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>Feature highlights</h3>
+              <p class="muted small" id="featuresMeta">—</p>
+            </div>
+            <div id="featureChips" class="chips" aria-label="Feature highlight chips"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="trims" class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Trims / Grades</h2>
+            <p class="muted">
+              Select a variant above to update the tables. This section shows a compact comparison list
+              for the currently selected model/market.
+            </p>
+          </div>
+
+          <div id="variantCards" class="variant-grid" aria-label="Variant cards"></div>
+        </div>
+      </section>
+
+      <section id="gallery" class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Gallery</h2>
+            <p class="muted">Images may be remote and depend on availability.</p>
+          </div>
+          <div id="galleryGrid" class="gallery" aria-label="Image gallery"></div>
+        </div>
+      </section>
+
+      <section id="sources" class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Sources</h2>
+            <p class="muted">
+              This site is designed so you can quickly check the original sources for the selected
+              model.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <h3>Official Toyota links</h3>
+              <ul class="list" id="officialLinks"></ul>
+            </article>
+            <article class="card">
+              <h3>Reference links</h3>
+              <ul class="list" id="referenceLinks"></ul>
+            </article>
+            <article class="card">
+              <h3>Notes</h3>
+              <ul class="list">
+                <li><strong>Market differences</strong>: “Land Cruiser” and “LandCruiser” naming depends on region.</li>
+                <li><strong>Specs vary</strong>: options, grades, and model years can change specs and availability.</li>
+                <li><strong>Printing</strong>: use the Print button for a clean spec sheet view.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="muted small">
+          Built as a static site. Open <strong>index.html</strong> in your browser.
+        </div>
+        <div class="muted small">
+          Data sources are linked in the “Sources” section.
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
